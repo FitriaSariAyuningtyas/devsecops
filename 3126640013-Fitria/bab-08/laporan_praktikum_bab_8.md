@@ -105,51 +105,86 @@ Direktori tersebut digunakan untuk menyimpan file konfigurasi Docker, source cod
 
 ## 4. Langkah Praktikum
 
-Praktikum Bab 8 dilakukan secara bertahap mulai dari menyiapkan direktori kerja, membuat file konfigurasi, menerapkan pengamanan container, melakukan pemindaian image, hingga membersihkan lingkungan praktikum. Setiap langkah dilakukan dan diperiksa terlebih dahulu sebelum melanjutkan ke tahap berikutnya.
-
 ### 4.1 Persiapan Direktori Praktikum (Langkah A)
 
-Langkah pertama adalah membuat direktori khusus untuk menyimpan seluruh kebutuhan praktikum Bab 8. Direktori dibuat di lingkungan WSL Ubuntu dengan lokasi `~/docker-lab/bab-8`.
+Langkah pertama adalah membuat direktori khusus untuk menyimpan seluruh kebutuhan praktikum Bab 8. Direktori dibuat pada lingkungan WSL Ubuntu dengan lokasi `~/docker-lab/bab-8`.
 
-Beberapa direktori yang dibuat meliputi:
+Direktori yang dibuat meliputi `app`, `secrets`, `registry`, `scripts`, dan `reports`. Direktori yang digunakan untuk menyimpan aset penting diberikan permission `700` agar aksesnya hanya dapat dilakukan oleh pemilik direktori.
 
-- `app/` untuk menyimpan source code dan Dockerfile aplikasi.
-- `secrets/` untuk menyimpan file rahasia aplikasi.
-- `registry/` untuk menyimpan sertifikat TLS dan file autentikasi registry.
-- `scripts/` untuk menyimpan script pengujian dan otomasi.
-- `reports/` untuk menyimpan hasil pemindaian dan bukti praktikum.
+![Struktur direktori praktikum](assets/bab8-02-directory-structure.png)
 
-Direktori `secrets/` dan `registry/` diberikan permission `700` agar hanya pemilik direktori yang dapat mengakses isinya. Hal ini dilakukan untuk membatasi akses terhadap file yang berisi informasi penting.
+**Gambar 4.1.** Struktur direktori praktikum Bab 8 dan permission direktori.
 
 ### 4.2 Membuat File Konfigurasi (Langkah S)
 
-Setelah direktori selesai dibuat, langkah selanjutnya adalah menyiapkan 12 file yang dibutuhkan dalam praktikum. File tersebut dikelompokkan berdasarkan fungsinya, yaitu konfigurasi, aplikasi, runtime, dan otomasi.
-
-Beberapa file yang dibuat antara lain:
-
-- `.env.example` sebagai contoh konfigurasi variabel lingkungan.
-- `.gitignore` untuk mencegah file sensitif ikut masuk ke repository.
-- `.dockerignore` untuk membatasi file yang dikirim ke proses build Docker.
-- `requirements.txt` untuk mencatat dependency aplikasi Python.
-- `app.py` sebagai source code aplikasi.
-- `Dockerfile` untuk membangun image aplikasi.
-- `compose.yaml` untuk mengatur service dan konfigurasi container.
-- Script pada direktori `scripts/` untuk membantu proses pembuatan aset registry, pemindaian image, pengujian hardening, dan push image.
-
-File `.env` dibuat berdasarkan `.env.example`. File tersebut tidak dimasukkan ke dalam repository karena dapat berisi konfigurasi yang tidak boleh dibagikan.
+Setelah direktori dibuat, langkah berikutnya adalah menyiapkan 12 file yang dibutuhkan dalam praktikum. File tersebut mencakup konfigurasi lingkungan, source code aplikasi, Dockerfile, konfigurasi Docker Compose, serta script untuk menjalankan pengujian keamanan.
 
 ### 4.3 Validasi File dan Konfigurasi (Langkah B)
 
-Sebelum menjalankan container, dilakukan pemeriksaan terhadap file script, source code Python, dan konfigurasi Docker Compose. Tujuannya untuk mengetahui apakah terdapat kesalahan penulisan atau konfigurasi.
+Sebelum menjalankan container, dilakukan pemeriksaan sintaks pada script shell, aplikasi Python, dan konfigurasi Docker Compose. Pemeriksaan ini bertujuan untuk memastikan file yang telah dibuat tidak memiliki kesalahan penulisan atau konfigurasi.
 
-Validasi dilakukan menggunakan perintah berikut:
+### 4.4 Membuat Secret, Sertifikat TLS, dan Akun Registry (Langkah C)
 
-```bash
-chmod +x scripts/*.sh
+Pada tahap ini dibuat secret aplikasi, sertifikat TLS, serta file autentikasi untuk private registry. Secret digunakan oleh aplikasi ketika container berjalan, sedangkan sertifikat TLS digunakan untuk mengamankan komunikasi dengan registry.
 
-for f in scripts/*.sh; do
-    bash -n "$f"
-done
+![Secret dan aset registry](assets/bab8-04-secret-registry-assets.png)
 
-python3 -m py_compile app/app.py
-docker compose config --quiet
+**Gambar 4.2.** Pembuatan secret dan aset autentikasi private registry.
+
+### 4.5 Memeriksa Konfigurasi TLS Docker Engine (Langkah D)
+
+Dilakukan pemeriksaan konfigurasi Docker Engine untuk mengetahui perlakuan khusus terhadap registry lokal. Hasil pemeriksaan digunakan untuk memahami bahwa keberhasilan push ke localhost belum membuktikan validasi sertifikat TLS telah berjalan.
+
+![Pemeriksaan sertifikat TLS](assets/bab8-05-tls-certificate.png)
+
+**Gambar 4.3.** Pemeriksaan sertifikat TLS dan informasi sertifikat registry.
+
+### 4.6 Build Image dan Menjalankan Container (Langkah E)
+
+Image aplikasi dibangun dengan nama `pens-web:1.0`. Setelah proses build selesai, aplikasi dan private registry dijalankan menggunakan Docker Compose.
+
+![Proses build image](assets/bab8-06-container-build.png)
+
+**Gambar 4.4.** Proses build image aplikasi Docker.
+
+Selanjutnya dilakukan pemeriksaan health aplikasi dan status container untuk memastikan service berhasil berjalan.
+
+![Health aplikasi](assets/bab8-07-application-health.png)
+
+**Gambar 4.5.** Hasil pemeriksaan health aplikasi.
+
+![Status container](assets/bab8-07-container-status.png)
+
+**Gambar 4.6.** Status container aplikasi dan private registry.
+
+### 4.7 Pengujian Hardening Container (Langkah F)
+
+Pengujian dilakukan menggunakan script `verify-hardening.sh` untuk memastikan konfigurasi keamanan container berjalan sesuai dengan yang telah ditentukan. Pemeriksaan meliputi user non-root, read-only filesystem, Linux capabilities, seccomp, secret, Docker socket, dan pembatasan resource.
+
+![Hasil pengujian hardening](assets/bab8-08-hardening-verification.png)
+
+**Gambar 4.7.** Hasil verifikasi konfigurasi hardening container.
+
+### 4.8 Pemindaian Image Menggunakan Trivy (Langkah G)
+
+Image aplikasi dipindai menggunakan Trivy untuk memeriksa kerentanan dan konfigurasi keamanan. Hasil pemindaian digunakan untuk menentukan apakah image dapat melewati security gate.
+
+### 4.9 Push dan Pull Image melalui Private Registry (Langkah H)
+
+Image yang telah melewati security gate dikirim ke private registry. Selanjutnya dilakukan proses pull untuk memastikan image dapat diambil kembali dan identitas image tetap sesuai.
+
+### 4.10 Memastikan Secret Tidak Tertanam pada Image (Langkah I)
+
+Pemeriksaan dilakukan terhadap Docker image history dan filesystem image untuk memastikan nilai secret tidak ditemukan pada bagian yang diperiksa.
+
+![Pemeriksaan secret pada image](assets/bab8-09-secret-image-verification.png)
+
+**Gambar 4.8.** Hasil pemeriksaan secret pada Docker image.
+
+### 4.11 Cleanup Lingkungan Praktikum (Langkah J)
+
+Tahap terakhir adalah menghentikan dan menghapus container serta network yang digunakan selama praktikum. Volume registry dan cache Trivy tetap dipertahankan karena opsi `--volumes` tidak digunakan.
+
+![Cleanup lingkungan praktikum](assets/bab8-10-cleanup.png)
+
+**Gambar 4.9.** Hasil cleanup container dan network praktikum.
