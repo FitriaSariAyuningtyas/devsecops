@@ -103,3 +103,53 @@ Seluruh kegiatan praktikum dilakukan pada direktori berikut:
 
 Direktori tersebut digunakan untuk menyimpan file konfigurasi Docker, source code aplikasi, secret, sertifikat TLS, script pengujian, serta laporan hasil pemindaian keamanan.
 
+## 4. Langkah Praktikum
+
+Praktikum Bab 8 dilakukan secara bertahap mulai dari menyiapkan direktori kerja, membuat file konfigurasi, menerapkan pengamanan container, melakukan pemindaian image, hingga membersihkan lingkungan praktikum. Setiap langkah dilakukan dan diperiksa terlebih dahulu sebelum melanjutkan ke tahap berikutnya.
+
+### 4.1 Persiapan Direktori Praktikum (Langkah A)
+
+Langkah pertama adalah membuat direktori khusus untuk menyimpan seluruh kebutuhan praktikum Bab 8. Direktori dibuat di lingkungan WSL Ubuntu dengan lokasi `~/docker-lab/bab-8`.
+
+Beberapa direktori yang dibuat meliputi:
+
+- `app/` untuk menyimpan source code dan Dockerfile aplikasi.
+- `secrets/` untuk menyimpan file rahasia aplikasi.
+- `registry/` untuk menyimpan sertifikat TLS dan file autentikasi registry.
+- `scripts/` untuk menyimpan script pengujian dan otomasi.
+- `reports/` untuk menyimpan hasil pemindaian dan bukti praktikum.
+
+Direktori `secrets/` dan `registry/` diberikan permission `700` agar hanya pemilik direktori yang dapat mengakses isinya. Hal ini dilakukan untuk membatasi akses terhadap file yang berisi informasi penting.
+
+### 4.2 Membuat File Konfigurasi (Langkah S)
+
+Setelah direktori selesai dibuat, langkah selanjutnya adalah menyiapkan 12 file yang dibutuhkan dalam praktikum. File tersebut dikelompokkan berdasarkan fungsinya, yaitu konfigurasi, aplikasi, runtime, dan otomasi.
+
+Beberapa file yang dibuat antara lain:
+
+- `.env.example` sebagai contoh konfigurasi variabel lingkungan.
+- `.gitignore` untuk mencegah file sensitif ikut masuk ke repository.
+- `.dockerignore` untuk membatasi file yang dikirim ke proses build Docker.
+- `requirements.txt` untuk mencatat dependency aplikasi Python.
+- `app.py` sebagai source code aplikasi.
+- `Dockerfile` untuk membangun image aplikasi.
+- `compose.yaml` untuk mengatur service dan konfigurasi container.
+- Script pada direktori `scripts/` untuk membantu proses pembuatan aset registry, pemindaian image, pengujian hardening, dan push image.
+
+File `.env` dibuat berdasarkan `.env.example`. File tersebut tidak dimasukkan ke dalam repository karena dapat berisi konfigurasi yang tidak boleh dibagikan.
+
+### 4.3 Validasi File dan Konfigurasi (Langkah B)
+
+Sebelum menjalankan container, dilakukan pemeriksaan terhadap file script, source code Python, dan konfigurasi Docker Compose. Tujuannya untuk mengetahui apakah terdapat kesalahan penulisan atau konfigurasi.
+
+Validasi dilakukan menggunakan perintah berikut:
+
+```bash
+chmod +x scripts/*.sh
+
+for f in scripts/*.sh; do
+    bash -n "$f"
+done
+
+python3 -m py_compile app/app.py
+docker compose config --quiet
