@@ -121,7 +121,7 @@ Setelah direktori disiapkan, langkah berikutnya adalah menulis 12 berkas sesuai 
 
 Bagian konfigurasi terdiri dari `.env.example`, `.gitignore`, dan `.dockerignore`. Bagian aplikasi terdiri dari `requirements.txt`, `app.py`, dan `Dockerfile` yang menggunakan multi-stage build serta user non-root dengan UID 10001. Bagian runtime terdiri dari contoh secret dan `compose.yaml` yang memuat konfigurasi hardening container. Sementara itu, bagian otomasi terdiri dari empat script untuk membuat aset registry, melakukan pemindaian image, push image, dan verifikasi hardening.
 
-File `.env` juga dibuat dengan menyalin konfigurasi dari `.env.example`. File tersebut digunakan untuk menyimpan konfigurasi lokal dan dikecualikan dari repository Git melalui `.gitignore`.
+File .env dibuat dengan menyalin konfigurasi dari .env.example. File tersebut digunakan untuk menyimpan konfigurasi lokal. Aturan pengecualian file .env telah dicantumkan dalam .gitignore agar tidak dimasukkan ke repository Git.
 
 ![Daftar berkas praktikum](assets/bab8-03-file-structure.png)
 
