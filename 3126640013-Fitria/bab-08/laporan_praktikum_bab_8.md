@@ -153,7 +153,7 @@ Selanjutnya dilakukan pemeriksaan health aplikasi dan status container untuk mem
 
 **Gambar 4.5.** Hasil pemeriksaan health aplikasi.
 
-![Status container](assets/bab8-07-container-status.png)
+![Status container](assets/bab8-07-container-status.png.png)
 
 **Gambar 4.6.** Status container aplikasi dan private registry.
 
