@@ -159,6 +159,10 @@ Hasil pemeriksaan menunjukkan bahwa alamat loopback `127.0.0.0/8` termasuk dalam
 
 Pengujian validasi sertifikat TLS dilakukan secara terpisah menggunakan `curl` dengan dan tanpa sertifikat CA pada tahap pengujian hardening. Hasil pemeriksaan konfigurasi Docker Engine ini digunakan sebagai bahan analisis dalam laporan.
 
+![Pemeriksaan konfigurasi TLS Docker Engine](assets/bab8-05-tls-engine.png)
+
+**Gambar 4.6.** Hasil pemeriksaan konfigurasi insecure registry pada Docker Engine.
+
 ### 4.6 Build Image dan Menjalankan Runtime (Langkah E)
 
 Pada tahap ini dilakukan proses build image aplikasi dengan nama `pens-web:1.0` menggunakan Dockerfile multi-stage. Setelah proses build selesai, aplikasi dan private registry dijalankan menggunakan Docker Compose.
@@ -167,19 +171,19 @@ Konfigurasi runtime menerapkan beberapa kontrol keamanan, seperti penggunaan use
 
 ![Proses build image](assets/bab8-06-container-build.png)
 
-**Gambar 4.6.** Proses build image aplikasi `pens-web:1.0`.
+**Gambar 4.7.** Proses build image aplikasi `pens-web:1.0`.
 
 Selanjutnya dilakukan pemeriksaan health aplikasi untuk memastikan aplikasi dapat berjalan dan membaca secret yang dipasang melalui Docker Compose.
 
 ![Health aplikasi](assets/bab8-07-application-health.png)
 
-**Gambar 4.7.** Hasil pemeriksaan health aplikasi dan ketersediaan secret.
+**Gambar 4.8.** Hasil pemeriksaan health aplikasi dan ketersediaan secret.
 
 Status container juga diperiksa menggunakan Docker Compose untuk memastikan service aplikasi dan registry berjalan sesuai konfigurasi.
 
 ![Status container](assets/bab8-07-container-status.png.png)
 
-**Gambar 4.8.** Status container aplikasi dan private registry.
+**Gambar 4.9.** Status container aplikasi dan private registry.
 
 ### 4.7 Pengujian Hardening Container (Langkah F)
 
@@ -191,7 +195,7 @@ Selain itu, dilakukan pengujian negatif terhadap registry untuk memastikan akses
 
 ![Hasil pengujian hardening](assets/bab8-08-hardening-verification.png)
 
-**Gambar 4.9.** Hasil pengujian dan verifikasi konfigurasi hardening container.
+**Gambar 4.10.** Hasil pengujian dan verifikasi konfigurasi hardening container.
 
 ### 4.8 Pemindaian Image dan Security Gate Menggunakan Trivy (Langkah G)
 
@@ -203,7 +207,7 @@ Versi Trivy yang digunakan adalah 0.74.0. Pemeriksaan checksum juga dilakukan me
 
 ![Hasil pemindaian Trivy](assets/bab8-11-trivy-security-gate.png)
 
-**Gambar 4.10.** Hasil pemindaian Trivy, status security gate, dan verifikasi checksum.
+**Gambar 4.11.** Hasil pemindaian Trivy, status security gate, dan verifikasi checksum.
 
 ### 4.9 Menguji Private Registry dan Distribusi Image (Langkah H)
 
@@ -213,6 +217,10 @@ Selanjutnya dilakukan proses pull untuk memastikan image dapat diambil kembali d
 
 Hasil pemeriksaan menunjukkan bahwa registry berhasil menyimpan image `pens-web:1.0`, proses pull berhasil dilakukan, serta digest image sesuai dengan identitas image yang telah dipindai.
 
+![Verifikasi private registry](assets/bab8-12-private-registry.png)
+
+**Gambar 4.12.** Hasil verifikasi katalog, tag, dan digest image pada private registry.
+
 ### 4.10 Memastikan Secret Tidak Tertanam pada Image (Langkah I)
 
 Tahap berikutnya adalah memeriksa apakah nilai secret aktif tertanam pada Docker image. Pemeriksaan dilakukan terhadap Docker image history dan filesystem image pada direktori yang ditentukan dalam script pengujian.
@@ -221,7 +229,7 @@ Nilai secret dikirim melalui standard input (stdin) agar tidak ditampilkan secar
 
 ![Pemeriksaan secret pada image](assets/bab8-09-secret-image-verification.png)
 
-**Gambar 4.11.** Hasil pemeriksaan nilai secret pada Docker image history dan filesystem image.
+**Gambar 4.13.** Hasil pemeriksaan nilai secret pada Docker image history dan filesystem image.
 
 ### 4.11 Cleanup Lingkungan Praktikum (Langkah J)
 
@@ -233,4 +241,4 @@ Volume registry dan cache Trivy tetap dipertahankan karena proses cleanup tidak 
 
 ![Cleanup lingkungan praktikum](assets/bab8-10-cleanup.png)
 
-**Gambar 4.12.** Hasil cleanup container dan network praktikum Bab 8.
+**Gambar 4.14.** Hasil cleanup container dan network praktikum Bab 8.
