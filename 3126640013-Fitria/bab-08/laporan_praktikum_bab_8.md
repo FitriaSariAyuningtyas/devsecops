@@ -177,7 +177,7 @@ Selanjutnya dilakukan pemeriksaan health aplikasi untuk memastikan aplikasi dapa
 
 Status container juga diperiksa menggunakan Docker Compose untuk memastikan service aplikasi dan registry berjalan sesuai konfigurasi.
 
-![Status container](assets/bab8-07-container-status.png)
+![Status container](assets/bab8-07-container-status.png.png)
 
 **Gambar 4.8.** Status container aplikasi dan private registry.
 
