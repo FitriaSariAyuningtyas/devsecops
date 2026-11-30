@@ -242,3 +242,192 @@ Volume registry dan cache Trivy tetap dipertahankan karena proses cleanup tidak 
 ![Cleanup lingkungan praktikum](assets/bab8-10-cleanup.png)
 
 **Gambar 4.14.** Hasil cleanup container dan network praktikum Bab 8.
+
+## 5. Hasil Pengujian
+
+### 5.1 Hasil Pemeriksaan Container
+
+Setelah proses build dan menjalankan layanan menggunakan Docker Compose, dilakukan pemeriksaan terhadap container untuk memastikan aplikasi dan private registry dapat berjalan sesuai konfigurasi.
+
+Hasil pemeriksaan menunjukkan bahwa:
+
+1. Image aplikasi berhasil dibangun dengan nama `pens-web:1.0`.
+2. Container aplikasi berhasil dijalankan dan dapat diakses melalui alamat `127.0.0.1:8088`.
+3. Aplikasi berjalan menggunakan UID dan GID `10001`, sehingga proses aplikasi tidak dijalankan sebagai pengguna root.
+4. Endpoint health aplikasi berhasil memberikan respons yang menunjukkan bahwa aplikasi berjalan dengan baik.
+5. Secret berhasil dibaca oleh aplikasi, ditunjukkan dengan nilai `secret_ready: true`.
+6. Layanan aplikasi dan private registry berhasil dijalankan menggunakan Docker Compose.
+
+Berdasarkan hasil tersebut, proses build dan pemeriksaan awal container berhasil dilakukan. Konfigurasi aplikasi juga telah menerapkan penggunaan non-root user serta mekanisme pembacaan Docker Secret.
+
+### 5.2 Hasil Pengujian Hardening
+
+Pengujian hardening dilakukan menggunakan script `verify-hardening.sh` untuk memastikan konfigurasi keamanan pada container telah diterapkan dengan benar.
+
+Hasil pengujian menunjukkan bahwa seluruh 13 pemeriksaan berhasil (`PASS`), dengan rincian sebagai berikut:
+
+| No. | Aspek Pengujian | Hasil |
+|---|---|---|
+| 1 | Container berjalan menggunakan UID 10001 (non-root) | PASS |
+| 2 | Root filesystem menggunakan mode read-only | PASS |
+| 3 | Direktori `/tmp` tetap dapat digunakan melalui tmpfs | PASS |
+| 4 | Seluruh Linux capabilities dihilangkan | PASS |
+| 5 | NoNewPrivs aktif | PASS |
+| 6 | Seccomp filter aktif | PASS |
+| 7 | Secret dapat dibaca oleh UID aplikasi | PASS |
+| 8 | Secret tidak diekspos melalui environment variable `APP_SECRET` | PASS |
+| 9 | Docker socket tidak tersedia di dalam container | PASS |
+| 10 | Batas penggunaan memori dan swap diterapkan | PASS |
+| 11 | Batas penggunaan CPU dan jumlah proses (PID) diterapkan | PASS |
+| 12 | Health endpoint aplikasi memberikan respons berhasil | PASS |
+| 13 | Registry menolak akses anonim dan sertifikat ditolak oleh klien tanpa CA laboratorium | PASS |
+
+Berdasarkan hasil tersebut, seluruh pemeriksaan hardening berhasil dilewati. Hal ini menunjukkan bahwa konfigurasi keamanan container telah diterapkan sesuai skenario praktikum, termasuk pembatasan hak akses, pembatasan sumber daya, penggunaan filesystem read-only, serta pengamanan akses private registry.
+
+### 5.3 Hasil Pemindaian Trivy dan Security Gate
+
+Pemindaian keamanan image aplikasi dilakukan menggunakan Trivy versi `0.74.0`. Proses ini bertujuan untuk memeriksa potensi kerentanan dan memastikan image telah melewati pemeriksaan keamanan (*security gate*).
+
+Hasil pengujian menunjukkan bahwa:
+
+1. Trivy berhasil melakukan pemindaian terhadap image `pens-web:1.0`.
+2. Security gate memberikan hasil `PASS`, sehingga image berhasil melewati pemeriksaan keamanan sesuai aturan yang diterapkan pada praktikum.
+3. Hasil pemindaian disimpan dalam direktori `reports`, termasuk laporan dalam format JSON dan Software Bill of Materials (SBOM) dalam format CycloneDX.
+4. File checksum `SHA256SUMS` berhasil diverifikasi. Seluruh tujuh file laporan menunjukkan status `OK`.
+
+Dengan demikian, proses pemindaian menggunakan Trivy dan verifikasi integritas file laporan berhasil dilakukan. Hasil ini menunjukkan bahwa image telah melewati security gate berdasarkan kebijakan pengujian yang digunakan dalam praktikum.
+
+### 5.4 Hasil Pengujian Private Registry
+
+Pengujian private registry dilakukan untuk memastikan image aplikasi dapat dikirim (*push*) dan diunduh kembali (*pull*) melalui registry lokal dengan mekanisme autentikasi dan TLS.
+
+Hasil pengujian menunjukkan bahwa:
+
+1. Proses autentikasi ke private registry berhasil dilakukan, ditandai dengan pesan `Login Succeeded`.
+2. Image `pens-web:1.0` berhasil dikirim ke registry lokal menggunakan proses *push*.
+3. Image berhasil diunduh kembali melalui proses *pull*.
+4. Registry berhasil menampilkan repository `pens-web` beserta tag `1.0`.
+5. Digest image hasil proses *push* dan *pull* berhasil diverifikasi.
+
+Digest image yang diperoleh adalah:
+
+```text
+sha256:ffc14949cf3f92ee498035c3182f9a7f192f4cc750dea2f1da666b44eecb60f3
+```
+
+Hasil pengujian menunjukkan bahwa proses autentikasi, pengiriman, pengunduhan, serta verifikasi identitas image pada private registry berhasil dilakukan. Dengan demikian, private registry dapat digunakan untuk menyimpan dan mendistribusikan image aplikasi sesuai skenario praktikum.
+
+### 5.5 Hasil Verifikasi Secret
+
+Verifikasi secret dilakukan untuk memastikan bahwa informasi rahasia yang digunakan aplikasi tidak tersimpan secara langsung di dalam Docker image.
+
+Pengujian dilakukan melalui dua pemeriksaan, yaitu memeriksa Docker image history dan memeriksa beberapa direktori di dalam filesystem container.
+
+Hasil pengujian menunjukkan bahwa:
+
+1. Pemeriksaan Docker image history berhasil dan tidak menemukan secret yang tertanam dalam riwayat image.
+2. Pemeriksaan filesystem pada direktori `/app`, `/opt`, `/etc`, dan `/usr/local` berhasil dan tidak menemukan secret pada lokasi yang diperiksa.
+3. Kedua pemeriksaan memberikan hasil `PASS`.
+
+Berdasarkan hasil tersebut, secret tidak ditemukan pada Docker image history maupun direktori filesystem yang diperiksa. Hal ini menunjukkan bahwa mekanisme penyimpanan secret telah diterapkan sesuai skenario pengujian praktikum.
+
+### 5.6 Hasil Cleanup
+
+Tahap cleanup dilakukan untuk menghentikan dan menghapus container serta network yang dibuat selama praktikum menggunakan perintah Docker Compose.
+
+Perintah yang digunakan adalah:
+
+```bash
+docker compose --profile tools down --remove-orphans
+docker compose ps -a
+```
+
+Hasil pengujian menunjukkan bahwa:
+
+1. Perintah cleanup berhasil dijalankan tanpa menampilkan kesalahan.
+2. Seluruh container pada project praktikum berhasil dihentikan dan dihapus.
+3. Pemeriksaan menggunakan `docker compose ps -a` menunjukkan tidak ada container yang masih berjalan maupun tersisa pada project tersebut.
+4. Volume dan cache tetap dipertahankan karena proses cleanup tidak menggunakan opsi `--volumes`.
+
+Dengan demikian, tahap cleanup berhasil dilakukan. Lingkungan praktikum telah dibersihkan dari container dan network project, sedangkan volume dan cache tetap dipertahankan.
+
+## 6. Threat Statement
+
+Pada praktikum Bab 8, terdapat beberapa potensi ancaman keamanan yang dapat memengaruhi aplikasi, container, secret, dan private registry. Ancaman tersebut antara lain:
+
+1. **Penyalahgunaan hak akses container**  
+   Container yang berjalan menggunakan hak akses root atau memiliki Linux capabilities berlebihan berpotensi disalahgunakan apabila aplikasi mengalami kompromi.
+
+2. **Perubahan filesystem container**  
+   Filesystem yang dapat ditulis secara bebas berpotensi dimanfaatkan penyerang untuk mengubah file aplikasi atau menanamkan file berbahaya.
+
+3. **Kebocoran informasi rahasia (secret)**  
+   Secret yang disimpan langsung dalam Docker image, Dockerfile, atau environment variable berisiko diketahui oleh pihak yang tidak berwenang.
+
+4. **Akses tidak sah ke private registry**  
+   Private registry yang tidak menerapkan autentikasi dan perlindungan komunikasi dapat memungkinkan pihak lain mengakses atau mengambil image aplikasi.
+
+5. **Penggunaan image yang memiliki kerentanan**  
+   Image yang tidak diperiksa dapat mengandung komponen dengan kerentanan keamanan yang berpotensi dimanfaatkan oleh penyerang.
+
+6. **Penyalahgunaan sumber daya container**  
+   Container tanpa pembatasan CPU, memori, dan jumlah proses berpotensi menggunakan sumber daya host secara berlebihan.
+
+Berdasarkan ancaman tersebut, praktikum menerapkan beberapa mekanisme pengamanan, seperti penggunaan non-root user, read-only root filesystem, Docker Secret, pembatasan sumber daya, autentikasi private registry, TLS, dan pemindaian image menggunakan Trivy.
+
+## 7. Analisis
+
+Berdasarkan seluruh tahapan praktikum, penerapan keamanan pada container berhasil dilakukan melalui beberapa mekanisme hardening dan pengujian.
+
+Penggunaan UID 10001 menunjukkan bahwa aplikasi tidak dijalankan sebagai pengguna root. Selain itu, penerapan read-only root filesystem, penghapusan Linux capabilities, NoNewPrivs, dan seccomp filter membantu membatasi hak akses serta aktivitas yang dapat dilakukan oleh container.
+
+Penggunaan Docker Secret juga membantu memisahkan informasi rahasia dari konfigurasi environment variable aplikasi. Hasil pemeriksaan Docker image history dan beberapa direktori filesystem tidak menemukan secret pada lokasi yang diuji.
+
+Pada sisi private registry, penerapan autentikasi dan TLS membantu membatasi akses serta melindungi komunikasi dengan registry. Pengujian menunjukkan bahwa akses anonim ditolak dengan HTTP 401 dan klien tanpa CA laboratorium tidak dapat memvalidasi sertifikat registry.
+
+Pemindaian menggunakan Trivy menghasilkan status security gate `PASS`. Selain itu, verifikasi checksum menunjukkan bahwa seluruh tujuh file laporan memiliki integritas yang sesuai dengan checksum yang dihasilkan.
+
+Meskipun demikian, masih terdapat hal yang perlu diperhatikan. Pada proses autentikasi Docker, muncul peringatan bahwa kredensial disimpan tanpa enkripsi pada file `/home/asus/.docker/config.json`. Kondisi ini menjadi risiko apabila file tersebut dapat diakses oleh pihak yang tidak berwenang. Pada lingkungan produksi, penyimpanan kredensial sebaiknya menggunakan credential helper atau mekanisme pengelolaan secret yang lebih aman.
+
+Dengan demikian, penerapan hardening berhasil mengurangi beberapa risiko keamanan pada container. Namun, konfigurasi keamanan tetap perlu dievaluasi dan disesuaikan dengan kebutuhan lingkungan penerapan sebenarnya.
+
+## 8. Tindak Lanjut
+
+Berdasarkan hasil praktikum dan analisis yang telah dilakukan, beberapa tindak lanjut yang dapat diterapkan adalah:
+
+1. Menggunakan credential helper atau mekanisme penyimpanan kredensial yang lebih aman agar informasi autentikasi Docker tidak disimpan tanpa enkripsi.
+2. Melakukan pemindaian image secara berkala menggunakan Trivy untuk mengetahui kerentanan baru.
+3. Memperbarui base image dan dependency aplikasi secara berkala.
+4. Menjaga kerahasiaan Docker Secret serta memastikan hak akses file dan direktori secret tetap terbatas.
+5. Mempertahankan konfigurasi hardening container, seperti non-root user, read-only root filesystem, NoNewPrivs, seccomp, dan pembatasan sumber daya.
+6. Melakukan pemeriksaan autentikasi dan sertifikat TLS secara berkala pada private registry.
+7. Menyimpan laporan hasil pemindaian dan checksum sebagai dokumentasi serta bukti pemeriksaan keamanan.
+
+## 9. Kesimpulan
+
+Berdasarkan pelaksanaan praktikum Bab 8, dapat disimpulkan bahwa proses pembangunan dan pengamanan Docker image serta private registry berhasil dilakukan sesuai tahapan praktikum.
+
+Aplikasi berhasil dibangun menggunakan Docker dan dijalankan dengan UID 10001. Penerapan hardening container berhasil melewati 13 pemeriksaan dengan hasil `PASS`. Penggunaan Docker Secret juga berhasil diverifikasi melalui pemeriksaan image history dan direktori filesystem yang diuji.
+
+Selain itu, pemindaian menggunakan Trivy berhasil melewati security gate. Proses autentikasi, push, pull, serta verifikasi repository, tag, dan digest pada private registry juga berhasil dilakukan.
+
+Tahap cleanup berhasil menghapus container dan network project, sedangkan volume dan cache tetap dipertahankan. Walaupun sebagian besar pengujian berhasil, masih terdapat risiko penyimpanan kredensial Docker tanpa enkripsi yang perlu diperhatikan dan diperbaiki pada penerapan berikutnya.
+
+Secara keseluruhan, praktikum ini memberikan pemahaman mengenai pentingnya penerapan keamanan container melalui hardening, pengelolaan secret, pemindaian kerentanan, serta penggunaan private registry yang dilengkapi autentikasi dan TLS.
+
+## 10. Penggunaan AI
+
+Dalam penyusunan laporan praktikum Bab 8, AI digunakan sebagai alat bantu untuk:
+
+1. Membantu menyusun dan merapikan penjelasan hasil praktikum.
+2. Membantu memahami fungsi beberapa konfigurasi keamanan Docker.
+3. Membantu menyusun analisis berdasarkan hasil pengujian yang diperoleh.
+4. Membantu memperbaiki struktur dan tata bahasa laporan.
+
+Seluruh proses praktikum, pelaksanaan perintah, pengujian, serta pengumpulan bukti dilakukan secara langsung oleh praktikan. Hasil dan keluaran pengujian yang dicantumkan dalam laporan mengacu pada pelaksanaan praktikum.
+
+## 11. Referensi
+
+1. Materi Praktikum DevSecOps Bab 8. Dokumen modul yang diberikan oleh dosen pengampu.
+2. Alur Praktikum Bab 8. Dokumen panduan pelaksanaan praktikum yang diberikan oleh dosen pengampu.
+3. Cheatsheet Bab 8. Dokumen ringkasan perintah dan konfigurasi praktikum yang diberikan oleh dosen pengampu.
