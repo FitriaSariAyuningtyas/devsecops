@@ -391,7 +391,31 @@ Meskipun demikian, masih terdapat hal yang perlu diperhatikan. Pada proses auten
 
 Dengan demikian, penerapan hardening berhasil mengurangi beberapa risiko keamanan pada container. Namun, konfigurasi keamanan tetap perlu dievaluasi dan disesuaikan dengan kebutuhan lingkungan penerapan sebenarnya.
 
-## 8. Tindak Lanjut
+## 8. Evaluasi dan Latihan Mandiri
+
+### 1. Mengapa root di container tetap berbahaya meskipun bukan selalu root host?
+
+Pengguna root di dalam container tetap berbahaya karena memiliki hak akses administratif di lingkungan container. Meskipun mekanisme isolasi Docker membatasi akses terhadap host, kerentanan kernel, konfigurasi container yang tidak tepat, atau pemberian hak akses berlebihan dapat membuka peluang bagi proses di dalam container untuk memengaruhi host. Oleh karena itu, aplikasi sebaiknya dijalankan menggunakan pengguna non-root, seperti UID 10001 pada praktikum ini.
+
+### 2. Apa kelemahan menyimpan secret pada environment variable?
+
+Penyimpanan secret melalui environment variable memiliki risiko karena nilainya dapat terlihat melalui pemeriksaan konfigurasi container, seperti `docker inspect`, atau melalui proses dan mekanisme logging tertentu. Secret juga berpotensi ikut terbawa ke lingkungan proses lain. Oleh karena itu, Docker Secret dapat digunakan untuk memisahkan informasi rahasia dari konfigurasi environment variable dan memberikan akses melalui file khusus.
+
+### 3. Bagaimana menentukan apakah CVE harus segera diperbaiki atau dapat ditoleransi sementara?
+
+Penentuan prioritas perbaikan CVE perlu mempertimbangkan tingkat keparahan, kemungkinan eksploitasi, dampak terhadap aplikasi, serta apakah komponen yang rentan dapat diakses dari luar. CVE dengan tingkat keparahan tinggi, telah memiliki eksploitasi aktif, atau berdampak langsung pada layanan penting harus diprioritaskan untuk segera diperbaiki. Sementara itu, CVE dengan risiko lebih rendah dapat ditoleransi sementara apabila terdapat alasan teknis yang jelas dan mekanisme mitigasi yang memadai. Keputusan tersebut tetap perlu didokumentasikan dan dievaluasi secara berkala.
+
+### 4. Apa perbedaan registry private biasa dan registry dengan policy scanning gate?
+
+Private registry biasa berfungsi sebagai tempat penyimpanan dan distribusi image yang aksesnya dibatasi menggunakan mekanisme autentikasi. Namun, registry private tidak secara otomatis menjamin bahwa image yang disimpan bebas dari kerentanan keamanan.
+
+Registry dengan policy scanning gate memiliki mekanisme pemeriksaan keamanan tambahan. Image akan dipindai untuk mengidentifikasi kerentanan, kemudian hasilnya dibandingkan dengan kebijakan keamanan yang telah ditentukan. Image yang tidak memenuhi kebijakan dapat ditolak atau diblokir dari proses distribusi. Dengan demikian, scanning gate membantu mencegah image yang tidak memenuhi persyaratan keamanan masuk ke lingkungan penerapan.
+
+### 5. Mengapa Docker socket setara dengan akses administratif ke Docker host?
+
+Docker socket merupakan jalur komunikasi antara pengguna atau aplikasi dengan Docker Engine. Pihak yang memiliki akses ke socket tersebut dapat mengirimkan perintah administratif kepada Docker Engine, seperti membuat, menjalankan, dan mengelola container. Jika akses ini disalahgunakan, penyerang dapat menjalankan container dengan hak istimewa atau memasang direktori host ke dalam container sehingga berpotensi memperoleh kendali terhadap sistem host. Oleh karena itu, Docker socket harus dilindungi dan tidak boleh diberikan kepada container tanpa kebutuhan yang jelas.
+
+## 9. Tindak Lanjut
 
 Berdasarkan hasil praktikum dan analisis yang telah dilakukan, beberapa tindak lanjut yang dapat diterapkan adalah:
 
@@ -403,7 +427,7 @@ Berdasarkan hasil praktikum dan analisis yang telah dilakukan, beberapa tindak l
 6. Melakukan pemeriksaan autentikasi dan sertifikat TLS secara berkala pada private registry.
 7. Menyimpan laporan hasil pemindaian dan checksum sebagai dokumentasi serta bukti pemeriksaan keamanan.
 
-## 9. Kesimpulan
+## 10. Kesimpulan
 
 Berdasarkan pelaksanaan praktikum Bab 8, dapat disimpulkan bahwa proses pembangunan dan pengamanan Docker image serta private registry berhasil dilakukan sesuai tahapan praktikum.
 
@@ -415,7 +439,7 @@ Tahap cleanup berhasil menghapus container dan network project, sedangkan volume
 
 Secara keseluruhan, praktikum ini memberikan pemahaman mengenai pentingnya penerapan keamanan container melalui hardening, pengelolaan secret, pemindaian kerentanan, serta penggunaan private registry yang dilengkapi autentikasi dan TLS.
 
-## 10. Penggunaan AI
+## 11. Penggunaan AI
 
 Dalam penyusunan laporan praktikum Bab 8, AI digunakan sebagai alat bantu untuk:
 
@@ -426,7 +450,7 @@ Dalam penyusunan laporan praktikum Bab 8, AI digunakan sebagai alat bantu untuk:
 
 Seluruh proses praktikum, pelaksanaan perintah, pengujian, serta pengumpulan bukti dilakukan secara langsung oleh praktikan. Hasil dan keluaran pengujian yang dicantumkan dalam laporan mengacu pada pelaksanaan praktikum.
 
-## 11. Referensi
+## 12. Referensi
 
 1. Materi Praktikum DevSecOps Bab 8. Dokumen modul yang diberikan oleh dosen pengampu.
 2. Alur Praktikum Bab 8. Dokumen panduan pelaksanaan praktikum yang diberikan oleh dosen pengampu.
