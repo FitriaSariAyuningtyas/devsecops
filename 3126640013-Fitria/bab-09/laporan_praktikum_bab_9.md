@@ -1334,4 +1334,85 @@ Berdasarkan hasil implementasi dan pengujian pada praktikum Bab 9, terdapat bebe
 
 Melalui tindak lanjut tersebut, implementasi yang telah dilakukan dapat dikembangkan menjadi sistem autentikasi dan otorisasi yang lebih kuat, terukur, dan siap untuk diterapkan pada lingkungan dengan kebutuhan keamanan yang lebih tinggi.
 
+## 10. Kesimpulan
+
+Berdasarkan praktikum Bab 9 mengenai implementasi Identity and Access Management (IAM), OpenID Connect (OIDC), PKCE, dan Role-Based Access Control (RBAC) menggunakan Keycloak, dapat disimpulkan bahwa:
+
+1. Keycloak berhasil digunakan sebagai Identity Provider untuk mengelola identitas pengguna, autentikasi, client, dan role secara terpusat serta diintegrasikan dengan aplikasi Flask menggunakan protokol OpenID Connect.
+
+2. Mekanisme Authorization Code Flow dengan PKCE metode S256 diterapkan untuk meningkatkan keamanan proses autentikasi. Validasi state juga diterapkan untuk memastikan callback autentikasi sesuai dengan permintaan login yang dibuat.
+
+3. Penerapan Role-Based Access Control memungkinkan pembatasan akses berdasarkan role pengguna, yaitu `viewer` dan `admin`, sehingga hak akses terhadap halaman aplikasi dapat dibedakan sesuai kewenangan masing-masing pengguna.
+
+4. Pengujian keamanan negatif otomatis memperoleh hasil 4 PASS dan 0 FAIL. Pengujian tambahan terhadap state palsu juga menunjukkan bahwa callback yang tidak valid ditolak oleh aplikasi.
+
+5. Pengujian logout SSO menunjukkan bahwa proses pengakhiran sesi dapat dilakukan melalui integrasi aplikasi Flask dan Keycloak sesuai alur yang diterapkan pada praktikum.
+
+6. Pengamanan container diterapkan melalui penggunaan user non-root, read-only root filesystem, tmpfs, penghapusan Linux capabilities, pembatasan resource, dan pengaturan keamanan lainnya.
+
+7. Kendala implementasi berupa dependensi `requests` yang belum tersedia dan penggunaan direktori runtime pada filesystem read-only berhasil diperbaiki sehingga aplikasi Flask dapat berjalan dengan kondisi sehat.
+
+Secara keseluruhan, praktikum ini memberikan pemahaman mengenai pentingnya pengelolaan identitas, autentikasi, otorisasi, validasi keamanan, dan container hardening dalam membangun aplikasi yang lebih aman. Implementasi yang dilakukan menunjukkan bahwa keamanan aplikasi perlu diterapkan secara menyeluruh, baik pada lapisan aplikasi maupun infrastruktur yang menjalankannya.
+
+## 11. Penggunaan AI
+
+Dalam pelaksanaan praktikum dan penyusunan laporan Bab 9, Artificial Intelligence (AI) digunakan sebagai alat bantu untuk mendukung proses pembelajaran dan penyelesaian kendala teknis.
+
+Penggunaan AI meliputi beberapa hal berikut:
+
+1. **Pemahaman Materi**
+
+   AI digunakan untuk membantu memahami konsep Identity and Access Management (IAM), OpenID Connect (OIDC), PKCE, Role-Based Access Control (RBAC), serta penerapan keamanan pada Keycloak dan Docker.
+
+2. **Panduan Implementasi**
+
+   AI digunakan sebagai pendamping dalam memahami tahapan konfigurasi layanan PostgreSQL, Keycloak, dan aplikasi Flask menggunakan Docker Compose.
+
+3. **Troubleshooting**
+
+   AI membantu menganalisis pesan kesalahan selama praktikum, seperti dependensi `requests` yang belum tersedia dan kendala penggunaan direktori pada container dengan root filesystem read-only.
+
+4. **Pengujian dan Validasi**
+
+   AI digunakan untuk membantu memahami hasil pengujian, membaca respons aplikasi, serta menjelaskan hasil validasi autentikasi, otorisasi, negative testing, dan container hardening.
+
+5. **Penyusunan Dokumentasi**
+
+   AI digunakan untuk membantu menyusun narasi laporan, menjelaskan hasil praktikum, dan merapikan dokumentasi agar lebih sistematis dan mudah dipahami.
+
+Seluruh proses implementasi, eksekusi perintah, pemeriksaan hasil, dan pengumpulan bukti praktikum tetap dilakukan secara langsung oleh praktikan. Hasil bantuan AI diperiksa dan disesuaikan kembali dengan kondisi aktual selama praktikum.
+
+Dengan demikian, AI digunakan sebagai alat bantu pembelajaran dan dokumentasi, bukan sebagai pengganti pelaksanaan praktikum maupun verifikasi hasil pengujian.
+
+## 12. Referensi
+
+1. Keycloak. (n.d.). *Running Keycloak in a Container*. https://www.keycloak.org/server/containers
+
+2. Keycloak. (n.d.). *Downloads*. https://www.keycloak.org/downloads
+
+3. Keycloak. (n.d.). *Importing and Exporting Realms*. https://www.keycloak.org/server/importExport
+
+4. Keycloak. (n.d.). *Tracking Instance Status with Health Checks*. https://www.keycloak.org/observability/health
+
+5. Keycloak. (n.d.). *Securing Applications and Services with OpenID Connect*. https://www.keycloak.org/securing-apps/oidc-layers
+
+6. Keycloak. (n.d.). *Server Administration Guide*. https://www.keycloak.org/docs/latest/server_admin/
+
+7. OpenID Foundation. (n.d.). *OpenID Connect Core 1.0 incorporating errata set 2*. https://openid.net/specs/openid-connect-core-1_0.html
+
+8. Internet Engineering Task Force (IETF). (2025). *RFC 9700: Best Current Practice for OAuth 2.0 Security*. https://www.rfc-editor.org/rfc/rfc9700
+
+9. Internet Engineering Task Force (IETF). (2015). *RFC 7636: Proof Key for Code Exchange by OAuth Public Clients*. https://www.rfc-editor.org/rfc/rfc7636
+
+10. Internet Engineering Task Force (IETF). (2013). *RFC 6761: Special-Use Domain Names*. https://www.rfc-editor.org/rfc/rfc6761
+
+11. Authlib. (n.d.). *Web OAuth Clients*. https://docs.authlib.org/en/stable/oauth2/client/web/index.html
+
+12. Docker. (n.d.). *PostgreSQL Official Image*. https://hub.docker.com/_/postgres
+
+13. Python Software Foundation. (n.d.). *Flask*. Python Package Index. https://pypi.org/project/Flask/
+
+14. Authlib. (n.d.). *Authlib*. Python Package Index. https://pypi.org/project/Authlib/
+
+15. Gunicorn. (n.d.). *Gunicorn*. Python Package Index. https://pypi.org/project/gunicorn/
 
