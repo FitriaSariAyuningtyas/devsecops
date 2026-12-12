@@ -1,8 +1,8 @@
 # DevOps & DevSecOps Practicum
 
-Repository ini merupakan dokumentasi kegiatan praktikum mata kuliah **DevOps dan DevSecOps** yang berisi laporan, konfigurasi, script, dokumentasi, serta bukti pelaksanaan praktikum mulai dari Bab 01 hingga Bab 09.
+Repository ini berisi dokumentasi kegiatan praktikum mata kuliah **DevOps dan DevSecOps**. Dokumentasi mencakup laporan praktikum, konfigurasi, script, serta bukti pelaksanaan praktikum dari Bab 01 hingga Bab 09.
 
-Repository ini dikembangkan sebagai arsip pembelajaran dan dokumentasi implementasi berbagai teknologi DevOps dan DevSecOps.
+Repository ini disusun sebagai arsip pembelajaran dan dokumentasi implementasi berbagai teknologi serta praktik DevOps dan DevSecOps.
 
 ## 👩‍💻 Identitas Mahasiswa
 
@@ -16,19 +16,20 @@ Repository ini dikembangkan sebagai arsip pembelajaran dan dokumentasi implement
 
 ## 📚 Daftar Praktikum
 
-Berikut merupakan daftar dokumentasi praktikum yang tersedia dalam repository ini.
+Berikut merupakan daftar materi dan dokumentasi praktikum yang tersedia dalam repository ini.
 
-| Bab | Dokumentasi | Keterangan |
+| Bab | Judul Praktikum | Dokumentasi |
 |---|---|---|
-| 01 | [Laporan Praktikum Bab 01](./bab-01/laporan-praktikum-bab-01.md) | Dokumentasi praktikum Bab 01 |
-| 02 | [Laporan Praktikum Bab 02](./bab-02/laporan-praktikum-bab-02.md) | Dokumentasi praktikum Bab 02 |
-| 03 | [Laporan Praktikum Bab 03](./bab-03/laporan-praktikum-bab-03.md) | Dokumentasi praktikum Bab 03 |
-| 04 | [Laporan Praktikum Bab 04](./Bab-04/laporan-praktikum-bab-04.md) | Dokumentasi praktikum Bab 04 |
-| 05 | [Laporan Praktikum Bab 05](./Bab-05/laporan-praktikum-bab-05.md) | Dokumentasi praktikum Bab 05 |
-| 06 | [Laporan Praktikum Bab 06](./bab-06/laporan_praktikum_bab_6.md) | Centralized Logging dan PMB |
-| 07 | [Laporan Praktikum Bab 07](./bab-07/laporan_praktikum_bab_7.md) | Monitoring |
-| 08 | [Laporan Praktikum Bab 08](./bab-08/laporan_praktikum_bab_8.md) | Registry, Secrets, dan Hardening |
-| 09 | [Laporan Praktikum Bab 09](./bab-09/laporan_praktikum_bab_9.md) | Keycloak dan Authentication |
+| 01 | Fondasi Teoretis dan Kerangka Kerja DevSecOps | [Laporan Bab 01](./bab-01/laporan-praktikum-bab-01.md) |
+| 02 | Konsep Container dan Instalasi Docker | [Laporan Bab 02](./bab-02/laporan-praktikum-bab-02.md) |
+| 03 | Docker Network, Volume, Bind Mount, tmpfs, dan Docker Compose | [Laporan Bab 03](./bab-03/laporan-praktikum-bab-03.md) |
+| 04 | Web Service Container: Apache, Nginx, Reverse Proxy, dan TLS | [Laporan Bab 04](./Bab-04/laporan-praktikum-bab-04.md) |
+| 05 | Database Service di Docker: PostgreSQL | [Laporan Bab 05](./Bab-05/laporan-praktikum-bab-05.md) |
+| 06 | Centralized Logging dengan Fluent Bit dan PostgreSQL | [Laporan Bab 06](./bab-06/laporan_praktikum_bab_6.md) |
+| 06 PMB | Centralized Logging dengan Fluent Bit dan PostgreSQL | [Laporan Bab 06 PMB](./bab-06/Laporan-Praktikum-Bab-6-PMB.md) |
+| 07 | Monitoring Resource dengan Prometheus, cAdvisor, Node Exporter, dan Grafana | [Laporan Bab 07](./bab-07/laporan_praktikum_bab_7.md) |
+| 08 | Docker Security: Hardening, Secrets, Trivy, dan Private Registry | [Laporan Bab 08](./bab-08/laporan_praktikum_bab_8.md) |
+| 09 | Implementasi IAM, OIDC, PKCE, dan RBAC dengan Keycloak | [Laporan Bab 09](./bab-09/laporan_praktikum_bab_9.md) |
 
 ## 📁 Struktur Repository
 
@@ -49,13 +50,13 @@ Berikut merupakan daftar dokumentasi praktikum yang tersedia dalam repository in
 │
 ├── bab-02/
 │   ├── assets/
-│   ├── laporan-praktikum-bab-02.md
-│   └── .gitkeep
+│   ├── .gitkeep
+│   └── laporan-praktikum-bab-02.md
 │
 ├── bab-03/
 │   ├── assets/
-│   ├── laporan-praktikum-bab-03.md
-│   └── .gitkeep
+│   ├── .gitkeep
+│   └── laporan-praktikum-bab-03.md
 │
 ├── bab-06/
 │   ├── assets/
@@ -73,7 +74,11 @@ Berikut merupakan daftar dokumentasi praktikum yang tersedia dalam repository in
 ├── bab-09/
 │   ├── assets/
 │   └── laporan_praktikum_bab_9.md
-
+│
+├── assets/
+├── cheatsheets/
+├── LICENSE
+└── README.md
 ```
 
 ## 🛠️ Teknologi dan Tools
@@ -82,7 +87,7 @@ Beberapa teknologi dan tools yang digunakan dalam kegiatan praktikum meliputi:
 
 - **Containerization:** Docker dan Docker Compose.
 - **Operating System:** Linux dan WSL2.
-- **Web Server:** Nginx dan Apache.
+- **Web Server:** Apache dan Nginx.
 - **Database:** PostgreSQL.
 - **Logging:** Fluent Bit.
 - **Monitoring:** Prometheus, Node Exporter, cAdvisor, dan Grafana.
@@ -98,15 +103,15 @@ Repository ini memiliki beberapa direktori pendukung:
 |---|---|
 | `assets/` | Menyimpan aset dan dokumentasi pendukung repository. |
 | `cheatsheets/` | Menyimpan catatan ringkas dan referensi teknis. |
-| `bab-01/assets/` hingga `bab-09/assets/` | Menyimpan screenshot dan bukti pelaksanaan praktikum pada setiap bab. |
+| `bab-01/assets/` hingga `bab-09/assets/` | Menyimpan screenshot dan bukti pelaksanaan praktikum setiap bab. |
 
-Setiap folder praktikum memiliki file laporan dalam format Markdown (`.md`) yang berisi penjelasan tahapan pengerjaan, konfigurasi, pengujian, dan hasil praktikum sesuai materi masing-masing bab.
+Setiap folder praktikum memiliki laporan dalam format Markdown (`.md`) yang berisi penjelasan tahapan pengerjaan, konfigurasi, pengujian, dan hasil praktikum sesuai materi masing-masing bab.
 
 ## 🎯 Tujuan Repository
 
 Repository ini bertujuan untuk:
 
-1. Mendokumentasikan seluruh kegiatan praktikum DevOps dan DevSecOps.
+1. Mendokumentasikan kegiatan praktikum DevOps dan DevSecOps.
 2. Menyimpan laporan dan hasil implementasi setiap materi praktikum.
 3. Mengarsipkan konfigurasi, script, dan bukti pengujian.
 4. Menjadi referensi pembelajaran dalam memahami penerapan teknologi DevOps dan DevSecOps.
