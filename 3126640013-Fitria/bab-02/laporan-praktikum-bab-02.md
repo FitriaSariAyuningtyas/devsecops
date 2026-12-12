@@ -244,7 +244,7 @@ Screenshot menunjukkan hasil pengujian akses layanan Nginx melalui `localhost:80
 
 **Gambar 9. Hasil Log Service**
 
-![Log service berjalan](assets/log%20service%20berjalan.jpg)
+![Log service berjalan](assets/log%20service%20berjala.jpg)
 
 Screenshot menunjukkan hasil pemeriksaan log service untuk mengetahui aktivitas container.
 
