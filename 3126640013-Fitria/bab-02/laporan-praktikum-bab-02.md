@@ -214,7 +214,7 @@ Screenshot menunjukkan direktori kerja yang digunakan selama praktikum.
 
 **Gambar 4. Menjalankan Container Hello World**
 
-![Docker Hello World](assets/docker%20hello%20word.jpg)
+![Docker Hello World](assets/docker%20hello%20word .jpg)
 
 Screenshot menunjukkan proses menjalankan container `hello-world` sebagai pengujian awal Docker.
 
