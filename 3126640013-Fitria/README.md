@@ -75,9 +75,6 @@ Berikut merupakan daftar materi dan dokumentasi praktikum yang tersedia dalam re
 │   ├── assets/
 │   └── laporan_praktikum_bab_9.md
 │
-├── assets/
-├── cheatsheets/
-├── LICENSE
 └── README.md
 ```
 
