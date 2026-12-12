@@ -113,7 +113,9 @@ Repository ini bertujuan untuk:
 
 ## 📄 Lisensi
 
-Repository ini menggunakan lisensi yang tercantum pada file [LICENSE](./LICENSE).
+Repository ini mengikuti lisensi **MIT License** yang disediakan pada repository utama [ferryas-pens/devsecops](../LICENSE).
+
+Copyright (c) 2026 ferryas-pens.
 
 ---
 
