@@ -217,7 +217,7 @@ Hasil pemeriksaan menunjukkan bahwa file `.env` memiliki permission `600`. Hal i
 
 **Dokumentasi Konfigurasi Environment dan Secrets**
 
-![Verifikasi Permission File Environment](assets/SS_02_Konfigurasi_Env_Example.png)
+![Verifikasi Permission File Environment](assets/SS_02_Konfigurasi_ENV_Example.png)
 
 _Gambar 4.2 Verifikasi Permission File .env pada Praktikum Bab 9_
 
@@ -276,11 +276,11 @@ docker compose ps
 
 Pemeriksaan dilakukan untuk memastikan layanan PostgreSQL, Keycloak, dan Flask berhasil dijalankan sesuai konfigurasi.
 
-**Dokumentasi Konfigurasi dan Status Container**
+**Dokumentasi Status Container Docker Compose**
 
-![Konfigurasi Docker Compose dan Status Container Bab 9](assets/SS_03_Docker_Compose_Status_Container_Bab09.png)
+![Status Container Docker Compose Bab 9](assets/SS_03_Docker_Compose_Status_Container_Bab09.png)
 
-_Gambar 4.3 Konfigurasi Docker Compose dan Status Container Praktikum Bab 9_
+_Gambar 4.3 Status Container PostgreSQL, Keycloak, dan Flask pada Praktikum Bab 9_
 
 ### 4.4 Konfigurasi Realm, Client, User, dan Role pada Keycloak
 
@@ -345,17 +345,27 @@ File tersebut digunakan sebagai konfigurasi realm berbasis kode yang diimpor ole
 
 Dengan pendekatan ini, konfigurasi realm, client, pengguna, dan role dapat dikelola secara konsisten tanpa harus membuat setiap komponen secara manual melalui antarmuka administrator.
 
-**Dokumentasi Konfigurasi Realm dan Client**
+**Dokumentasi Konfigurasi Realm**
 
-![Konfigurasi Realm Keycloak](assets/SS_04_Konfigurasi_Realm_Keycloak_Bab09.png)
+![Konfigurasi Realm Keycloak](assets/SS_07_Konfigurasi_Realm_Keycloak.png)
 
 _Gambar 4.4 Konfigurasi Realm devsecops-lab pada Keycloak_
 
-**Dokumentasi User dan Role**
+**Dokumentasi Daftar Pengguna**
 
-![Konfigurasi User dan Role Keycloak](assets/SS_05_Konfigurasi_User_Role_Keycloak_Bab09.png)
+![Daftar Pengguna Keycloak](assets/SS_39_Daftar_Pengguna_Keycloak.png)
 
-_Gambar 4.5 Konfigurasi User dan Role pada Keycloak_
+_Gambar 4.5 Daftar Pengguna pada Realm devsecops-lab_
+
+**Dokumentasi Pemetaan Role Pengguna**
+
+![Role Mapping Mahasiswa1](assets/SS_40_Role_Mapping_Mahasiswa1.png)
+
+_Gambar 4.6 Pemetaan Role untuk Pengguna mahasiswa1_
+
+![Role Mapping Adminlab](assets/SS_41_Role_Mapping_Adminlab.png)
+
+_Gambar 4.7 Pemetaan Role untuk Pengguna adminlab_
 
 ### 4.5 Integrasi Aplikasi Flask dengan OpenID Connect dan PKCE S256
 
@@ -419,17 +429,17 @@ Setelah autentikasi berhasil, aplikasi Flask hanya menyimpan informasi profil mi
 
 Token tidak ditampilkan pada halaman aplikasi maupun ditulis secara utuh ke dalam log. Hal ini dilakukan untuk mengurangi risiko kebocoran informasi autentikasi.
 
-**Dokumentasi Integrasi Flask dan Keycloak**
+**Dokumentasi Integrasi Client Flask dengan Keycloak**
 
-![Integrasi Aplikasi Flask dengan Keycloak](assets/SS_06_Integrasi_Flask_Keycloak_Bab09.png)
+![Integrasi Aplikasi Flask dengan Keycloak](assets/SS_34_Detail_Konfigurasi_Client_Flask.png)
 
-_Gambar 4.6 Integrasi Aplikasi Flask dengan Keycloak_
+_Gambar 4.8 Detail Konfigurasi Client Aplikasi Flask dengan Keycloak_
 
 **Dokumentasi Proses Login OIDC**
 
-![Proses Login OIDC](assets/SS_07_Proses_Login_OIDC_Bab09.png)
+![Proses Login OIDC](assets/SS_43_Login_OIDC_Mahasiswa1.png)
 
-_Gambar 4.7 Proses Autentikasi Pengguna melalui OpenID Connect_
+_Gambar 4.9 Proses Login Pengguna melalui OpenID Connect_
 
 ### 4.6 Pengujian Login dan Penerapan Role-Based Access Control (RBAC)
 
@@ -489,13 +499,37 @@ Berdasarkan matriks tersebut, penerapan RBAC membatasi akses pengguna sesuai den
 
 ![Login Pengguna Mahasiswa1](assets/SS_78_Login_Mahasiswa1_Sebelum_Uji_Logout_SSO.png)
 
-_Gambar 4.8 Proses Login Pengguna Mahasiswa1_
+_Gambar 4.10 Proses Login Pengguna Mahasiswa1_
 
 **Dokumentasi Pengujian Hak Akses RBAC**
 
-![Pengujian Hak Akses RBAC](assets/SS_09_Pengujian_RBAC_Bab09.png)
+![Login Berhasil sebagai Viewer](assets/SS_47_Login_Berhasil_Role_Viewer.png)
 
-_Gambar 4.9 Hasil Pengujian Hak Akses Berdasarkan Role Pengguna_
+_Gambar 4.11 Login Berhasil Menggunakan Akun dengan Role Viewer_
+
+![Pengujian Akses Viewer](assets/SS_48_Uji_Akses_Viewer_Berhasil.png)
+
+_Gambar 4.12 Pengujian Akses Halaman Viewer oleh Pengguna dengan Role Viewer_
+
+![Pembatasan Akses Admin untuk Mahasiswa](assets/SS_49_Uji_Pembatasan_Akses_Admin_Mahasiswa.png)
+
+_Gambar 4.13 Penolakan Akses Halaman Admin untuk Pengguna dengan Role Viewer_
+
+![Login Berhasil sebagai Adminlab](assets/SS_50_Login_Berhasil_Adminlab_Dua_Role.png)
+
+_Gambar 4.14 Login Berhasil Menggunakan Akun Adminlab_
+
+![Pengujian Akses Viewer oleh Adminlab](assets/SS_51_Uji_Akses_Viewer_Adminlab.png)
+
+_Gambar 4.15 Pengujian Akses Halaman Viewer oleh Adminlab_
+
+![Pengujian Akses Admin oleh Adminlab](assets/SS_52_Uji_Akses_Admin_Adminlab.png)
+
+_Gambar 4.16 Pengujian Akses Halaman Admin oleh Adminlab_
+
+![Pengujian Akses Tanpa Login](assets/SS_74_Uji_Akses_Tanpa_Login_Viewer_Admin.png)
+
+_Gambar 4.17 Pengujian Pembatasan Akses bagi Pengguna Tanpa Login_
 
 ### 4.7 Pengujian Keamanan (Negative Testing)
 
@@ -559,13 +593,13 @@ Dengan demikian, negative testing membuktikan bahwa sistem tidak hanya menerima 
 
 ![Hasil Negative Testing Otomatis](assets/SS_76_Negative_Test_Otomatis_Bab09.png)
 
-_Gambar 4.10 Hasil Pengujian Negative Testing Otomatis_
+_Gambar 4.18 Hasil Pengujian Negative Testing Otomatis_
 
 **Dokumentasi Pengujian State Palsu**
 
 ![Pengujian State Palsu](assets/SS_77_Uji_Negatif_State_Palsu_Ditolak.png)
 
-_Gambar 4.11 Hasil Pengujian Callback dengan State Palsu_
+_Gambar 4.19 Hasil Pengujian Callback dengan State Palsu_
 
 ### 4.8 Pengujian Logout SSO dan Persistensi Layanan
 
@@ -581,7 +615,7 @@ Pengujian ini dilakukan untuk memastikan bahwa pengguna berada dalam kondisi ter
 
 ![Login Mahasiswa Sebelum Logout SSO](assets/SS_78_Login_Mahasiswa1_Sebelum_Uji_Logout_SSO.png)
 
-_Gambar 4.12 Kondisi Login Pengguna Sebelum Pengujian Logout SSO_
+_Gambar 4.20 Kondisi Login Pengguna Sebelum Pengujian Logout SSO_
 
 **2. Pengujian Logout SSO**
 
@@ -593,7 +627,7 @@ Setelah proses tersebut dijalankan, browser diarahkan kembali ke aplikasi Flask 
 
 ![Pengujian Logout SSO](assets/SS_79_Uji_Logout_SSO_Berhasil.png)
 
-_Gambar 4.13 Proses Pengujian Logout SSO_
+_Gambar 4.21 Proses Pengujian Logout SSO_
 
 **3. Verifikasi Sesi Keycloak Setelah Logout**
 
@@ -603,7 +637,7 @@ Berdasarkan pengujian, pengguna diarahkan kembali ke halaman login Keycloak keti
 
 ![Verifikasi Sesi Keycloak](assets/SS_80_Verifikasi_Sesi_SSO_Keycloak_Setelah_Logout.png)
 
-_Gambar 4.14 Verifikasi Sesi SSO Keycloak Setelah Logout_
+_Gambar 4.22 Verifikasi Sesi SSO Keycloak Setelah Logout_
 
 **4. Analisis Hasil Pengujian**
 
@@ -713,11 +747,11 @@ Dokumentasi hasil validasi akhir ditampilkan pada gambar berikut.
 
 ![Validasi Akhir Statis](assets/SS_81_Validasi_Akhir_Statis_Bab09.png)
 
-_Gambar 4.15 Hasil Validasi Akhir Statis Praktikum Bab 9_
+_Gambar 4.23 Hasil Validasi Akhir Statis Praktikum Bab 9_
 
 ![Negative Test Akhir](assets/SS_82_Negative_Test_Akhir_Bab09.png)
 
-_Gambar 4.16 Hasil Negative Testing Akhir Praktikum Bab 9_
+_Gambar 4.24 Hasil Negative Testing Akhir Praktikum Bab 9_
 
 **6. Pengumpulan Evidence**
 
@@ -861,7 +895,7 @@ Setelah perbaikan dilakukan, image aplikasi dibangun kembali agar perubahan depe
 
 **Bukti Perbaikan**
 
-![Perbaikan Dependency Requests](assets/SS_16_Perbaikan_Depedensi_Requests.png)
+![Perbaikan Dependency Requests](assets/SS_16_Perbaikan_Dependensi_Requests.png)
 
 _Gambar 5.2 Perbaikan Dependency Requests pada Aplikasi Flask_
 
@@ -1246,15 +1280,13 @@ _Gambar 8.7 Verifikasi konfigurasi read-only root filesystem._
 
 _Gambar 8.8 Verifikasi direktori tmpfs yang tetap dapat ditulisi._
 
-Penerapan hardening tersebut membantu membatasi kemampuan proses di dalam container dan mengurangi dampak apabila aplikasi mengalami kompromi.
-
 ### 8.7 Analisis Validasi Akhir
 
-Validasi akhir dilakukan untuk memastikan seluruh layanan utama berjalan sesuai konfigurasi praktikum. Berdasarkan hasil validasi, container aplikasi Flask, PostgreSQL, dan Keycloak berada dalam kondisi berjalan. Pemeriksaan readiness Keycloak menunjukkan status `UP`, sedangkan endpoint health aplikasi Flask memberikan respons `{"status":"UP"}`.
+Validasi akhir dilakukan untuk memastikan konfigurasi dan layanan praktikum telah berjalan sesuai dengan kebutuhan. Pemeriksaan mencakup validasi statis, status container, endpoint kesehatan aplikasi, permission file environment, serta konfigurasi keamanan container.
 
-Validasi juga mencakup pemeriksaan konfigurasi keamanan container dan izin akses file `.env`. File tersebut memiliki permission `600`, sehingga aksesnya dibatasi kepada pemilik file.
+Hasil validasi menunjukkan bahwa pemeriksaan statis berhasil dijalankan. Aplikasi Flask dan PostgreSQL berada dalam kondisi sehat, sedangkan Keycloak berada dalam kondisi berjalan.
 
-Hasil pengujian negatif akhir juga menunjukkan bahwa skenario pengujian yang dijalankan berhasil melewati seluruh pemeriksaan tanpa kegagalan.
+Pengujian negative testing juga memperoleh hasil empat skenario PASS dan tidak ditemukan pengujian yang gagal.
 
 ![Validasi akhir Bab 9](assets/SS_81_Validasi_Akhir_Statis_Bab09.png)
 
@@ -1266,15 +1298,15 @@ _Gambar 8.10 Hasil pengujian negatif akhir Bab 9._
 
 ### 8.8 Analisis Troubleshooting
 
-Selama implementasi, terdapat beberapa kendala yang ditemukan pada container aplikasi Flask. Kendala pertama adalah munculnya pesan `ModuleNotFoundError: No module named 'requests'` karena dependensi `requests` belum tersedia pada lingkungan aplikasi.
+Selama proses implementasi, ditemukan kendala pada dependensi aplikasi dan konfigurasi filesystem container.
 
-Kendala kedua adalah munculnya pesan `Read-only file system: '/home/appuser'` ketika Gunicorn mencoba menggunakan direktori home untuk kebutuhan runtime. Permasalahan tersebut berkaitan dengan penerapan root filesystem read-only pada container.
+Kendala pertama adalah modul `requests` yang belum tersedia pada lingkungan Python di dalam container. Kendala kedua adalah proses Gunicorn yang mencoba mengakses direktori home pada root filesystem yang dikonfigurasi read-only.
 
 Perbaikan dilakukan dengan melengkapi dependensi aplikasi dan menyesuaikan konfigurasi Dockerfile agar kebutuhan direktori sementara dapat ditangani tanpa mengubah prinsip penggunaan root filesystem read-only.
 
 Setelah perbaikan dilakukan, image dibangun ulang dan container Flask dijalankan kembali. Pemeriksaan berikutnya menunjukkan bahwa aplikasi telah berhasil berjalan dan healthcheck memberikan status sehat.
 
-![Perbaikan dependensi requests](assets/SS_16_Perbaikan_Depedensi_Requests.png)
+![Perbaikan dependensi requests](assets/SS_16_Perbaikan_Dependensi_Requests.png)
 
 _Gambar 8.11 Perbaikan dependensi requests pada aplikasi Flask._
 
@@ -1387,32 +1419,17 @@ Dengan demikian, AI digunakan sebagai alat bantu pembelajaran dan dokumentasi, b
 ## 12. Referensi
 
 1. Keycloak. (n.d.). *Running Keycloak in a Container*. https://www.keycloak.org/server/containers
-
 2. Keycloak. (n.d.). *Downloads*. https://www.keycloak.org/downloads
-
 3. Keycloak. (n.d.). *Importing and Exporting Realms*. https://www.keycloak.org/server/importExport
-
 4. Keycloak. (n.d.). *Tracking Instance Status with Health Checks*. https://www.keycloak.org/observability/health
-
 5. Keycloak. (n.d.). *Securing Applications and Services with OpenID Connect*. https://www.keycloak.org/securing-apps/oidc-layers
-
 6. Keycloak. (n.d.). *Server Administration Guide*. https://www.keycloak.org/docs/latest/server_admin/
-
 7. OpenID Foundation. (n.d.). *OpenID Connect Core 1.0 incorporating errata set 2*. https://openid.net/specs/openid-connect-core-1_0.html
-
 8. Internet Engineering Task Force (IETF). (2025). *RFC 9700: Best Current Practice for OAuth 2.0 Security*. https://www.rfc-editor.org/rfc/rfc9700
-
 9. Internet Engineering Task Force (IETF). (2015). *RFC 7636: Proof Key for Code Exchange by OAuth Public Clients*. https://www.rfc-editor.org/rfc/rfc7636
-
 10. Internet Engineering Task Force (IETF). (2013). *RFC 6761: Special-Use Domain Names*. https://www.rfc-editor.org/rfc/rfc6761
-
 11. Authlib. (n.d.). *Web OAuth Clients*. https://docs.authlib.org/en/stable/oauth2/client/web/index.html
-
 12. Docker. (n.d.). *PostgreSQL Official Image*. https://hub.docker.com/_/postgres
-
 13. Python Software Foundation. (n.d.). *Flask*. Python Package Index. https://pypi.org/project/Flask/
-
 14. Authlib. (n.d.). *Authlib*. Python Package Index. https://pypi.org/project/Authlib/
-
 15. Gunicorn. (n.d.). *Gunicorn*. Python Package Index. https://pypi.org/project/gunicorn/
-
