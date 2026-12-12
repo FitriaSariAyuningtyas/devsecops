@@ -73,13 +73,6 @@ Berikut merupakan daftar dokumentasi praktikum yang tersedia dalam repository in
 ├── bab-09/
 │   ├── assets/
 │   └── laporan_praktikum_bab_9.md
-│
-├── assets/
-├── cheatsheets/
-├── LICENSE
-├── README.md
-├── bab-01.md
-└── bab-02.md
 
 ```
 
