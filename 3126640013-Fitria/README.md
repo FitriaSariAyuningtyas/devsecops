@@ -94,15 +94,21 @@ Beberapa teknologi dan tools yang digunakan dalam kegiatan praktikum meliputi:
 
 ## 🗂️ Dokumentasi dan Aset
 
-Repository ini memiliki beberapa direktori pendukung:
+Setiap direktori praktikum memiliki folder `assets/` yang digunakan untuk menyimpan screenshot, gambar, dan bukti pelaksanaan praktikum sesuai dengan materi pada masing-masing bab.
 
-| Direktori | Deskripsi |
+| **Direktori** | **Deskripsi** |
 |---|---|
-| `assets/` | Menyimpan aset dan dokumentasi pendukung repository. |
-| `cheatsheets/` | Menyimpan catatan ringkas dan referensi teknis. |
-| `bab-01/assets/` hingga `bab-09/assets/` | Menyimpan screenshot dan bukti pelaksanaan praktikum setiap bab. |
+| `Bab-04/assets/` | Menyimpan screenshot dan bukti praktikum Bab 04. |
+| `Bab-05/assets/` | Menyimpan screenshot dan bukti praktikum Bab 05. |
+| `bab-01/assets/` | Menyimpan screenshot dan bukti praktikum Bab 01. |
+| `bab-02/assets/` | Menyimpan screenshot dan bukti praktikum Bab 02. |
+| `bab-03/assets/` | Menyimpan screenshot dan bukti praktikum Bab 03. |
+| `bab-06/assets/` | Menyimpan screenshot dan bukti praktikum Bab 06. |
+| `bab-07/assets/` | Menyimpan screenshot dan bukti praktikum Bab 07. |
+| `bab-08/assets/` | Menyimpan screenshot dan bukti praktikum Bab 08. |
+| `bab-09/assets/` | Menyimpan screenshot dan bukti praktikum Bab 09. |
 
-Setiap folder praktikum memiliki laporan dalam format Markdown (`.md`) yang berisi penjelasan tahapan pengerjaan, konfigurasi, pengujian, dan hasil praktikum sesuai materi masing-masing bab.
+Setiap folder bab juga memiliki laporan praktikum dalam format Markdown (`.md`) yang berisi dokumentasi tahapan pengerjaan, konfigurasi, pengujian, dan hasil praktikum.
 
 ## 🎯 Tujuan Repository
 
