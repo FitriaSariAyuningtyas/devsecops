@@ -162,7 +162,7 @@ Persiapan direktori ini bertujuan agar seluruh komponen praktikum tersusun secar
 
 **Dokumentasi Persiapan Direktori**
 
-![Struktur Direktori Praktikum Bab 9](assets/SS_01_Struktur_Direktori_Bab09.png)
+![Struktur Direktori Praktikum Bab 9](assets/SS_01_Persiapan_Direktori.png)
 
 _Gambar 4.1 Struktur Direktori Praktikum Bab 9_
 
@@ -217,7 +217,7 @@ Hasil pemeriksaan menunjukkan bahwa file `.env` memiliki permission `600`. Hal i
 
 **Dokumentasi Konfigurasi Environment dan Secrets**
 
-![Verifikasi Permission File Environment](assets/SS_02_Verifikasi_Permission_Env_Bab09.png)
+![Verifikasi Permission File Environment](assets/SS_02_Konfigurasi_Env_Example.png)
 
 _Gambar 4.2 Verifikasi Permission File .env pada Praktikum Bab 9_
 
