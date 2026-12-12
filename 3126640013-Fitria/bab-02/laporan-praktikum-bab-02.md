@@ -220,7 +220,7 @@ Screenshot menunjukkan proses menjalankan container `hello-world` sebagai penguj
 
 **Gambar 5. Image Nginx Berhasil Di-pull**
 
-![Image Nginx berhasil di-pull](assets/image%20Nginx%20berhasil%20di-pull.jpg)
+![Image Nginx berhasil di-pull](assets/image%20Nginx%20berhasil%20di-pull..jpg)
 
 Screenshot menunjukkan proses pengambilan image Nginx dari Docker Hub.
 
