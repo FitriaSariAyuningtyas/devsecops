@@ -214,13 +214,13 @@ Screenshot menunjukkan direktori kerja yang digunakan selama praktikum.
 
 **Gambar 4. Menjalankan Container Hello World**
 
-![Docker Hello World](assets/docker%20hello%20word .jpg)
+![Docker Hello World](assets/docker%20hello%20word%20.jpg)
 
 Screenshot menunjukkan proses menjalankan container `hello-world` sebagai pengujian awal Docker.
 
 **Gambar 5. Image Nginx Berhasil Di-pull**
 
-![Image Nginx berhasil di-pull](assets/image%20Nginx%20berhasil%20di-pull..jpg)
+![Image Nginx berhasil di-pull](assets/image%20Nginx%20berhasil%20di-pull.jpg)
 
 Screenshot menunjukkan proses pengambilan image Nginx dari Docker Hub.
 
@@ -232,7 +232,7 @@ Screenshot menunjukkan container Nginx berhasil dijalankan menggunakan Docker.
 
 **Gambar 7. Verifikasi Container Menggunakan Docker PS**
 
-![Docker PS](assets/docker%20ps.jpg)
+![Docker PS](assets/docker%20ps%20.jpg)
 
 Screenshot menunjukkan daftar container yang berjalan pada Docker.
 
@@ -280,7 +280,7 @@ Screenshot menunjukkan status container custom web setelah dijalankan.
 
 **Gambar 15. Pengujian Custom Web melalui Localhost**
 
-![Pengujian custom web melalui localhost](assets/Pengujian%20custom%20web%20melalui.jpg)
+![Pengujian custom web melalui localhost](assets/Pengujian%20custom%20web%20melalui%20.jpg)
 
 Screenshot menunjukkan halaman web custom yang dapat diakses melalui `localhost:9090`.
 
